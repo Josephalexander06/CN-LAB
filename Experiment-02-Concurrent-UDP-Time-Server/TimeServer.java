@@ -3,44 +3,41 @@ import java.util.Date;
 
 public class TimeServer {
     public static void main(String[] args) throws Exception {
-        DatagramSocket serverSocket = new DatagramSocket(9876);
+        DatagramSocket socket = new DatagramSocket(9876);
         System.out.println("Concurrent UDP Time Server Started...");
-        byte[] receiveBuffer = new byte[1024];
+
         while (true) {
-            DatagramPacket requestPacket = new DatagramPacket(receiveBuffer, receiveBuffer.length);
-            serverSocket.receive(requestPacket);
-            System.out.println("Request received from " + requestPacket.getAddress()
-                    + ":" + requestPacket.getPort());
-            RequestHandler handler = new RequestHandler(serverSocket, requestPacket);
-            handler.start();
+            byte[] buffer = new byte[1024];
+            DatagramPacket request = new DatagramPacket(buffer, buffer.length);
+            socket.receive(request);
+
+            new RequestHandler(socket, request).start();
         }
     }
 }
 
 class RequestHandler extends Thread {
     DatagramSocket socket;
-    DatagramPacket requestPacket;
+    DatagramPacket request;
 
-    RequestHandler(DatagramSocket socket, DatagramPacket requestPacket) {
+    RequestHandler(DatagramSocket socket, DatagramPacket request) {
         this.socket = socket;
-        this.requestPacket = requestPacket;
+        this.request = request;
     }
 
     public void run() {
         try {
-            InetAddress clientAddress = requestPacket.getAddress();
-            int clientPort = requestPacket.getPort();
-            String timeString = new Date().toString();
-            byte[] sendData = timeString.getBytes();
-            DatagramPacket responsePacket =
-                    new DatagramPacket(sendData, sendData.length, clientAddress, clientPort);
-            synchronized (socket) {
-                socket.send(responsePacket);
-            }
-            System.out.println("Time sent to " + clientAddress + ":" + clientPort
-                    + " -> " + timeString);
+            String time = new Date().toString();
+            byte[] data = time.getBytes();
+
+            DatagramPacket reply = new DatagramPacket(
+                data, data.length, request.getAddress(), request.getPort()
+            );
+            socket.send(reply);
+            System.out.println("Time sent to " + request.getAddress()
+                + ":" + request.getPort() + " -> " + time);
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println(e);
         }
     }
 }

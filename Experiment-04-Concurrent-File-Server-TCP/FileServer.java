@@ -2,57 +2,57 @@ import java.io.*;
 import java.net.*;
 
 public class FileServer {
-    public static void main(String[] args) throws IOException {
-        ServerSocket serverSocket = new ServerSocket(6000);
-        long serverPid = ProcessHandle.current().pid();
-        System.out.println("Concurrent File Server Started on port 6000 (PID: " + serverPid + ")");
+    public static void main(String[] args) throws Exception {
+        ServerSocket server = new ServerSocket(6000);
+        long pid = ProcessHandle.current().pid();
+        System.out.println("Concurrent File Server Started on port 6000 (PID: " + pid + ")");
+
         while (true) {
-            Socket socket = serverSocket.accept();
-            System.out.println("New client connected: " + socket.getInetAddress());
-            FileHandler handler = new FileHandler(socket, serverPid);
-            handler.start();
+            Socket socket = server.accept();
+            new FileHandler(socket, pid).start();
         }
     }
 }
 
 class FileHandler extends Thread {
-    private Socket socket;
-    private long serverPid;
+    Socket socket;
+    long pid;
 
-    FileHandler(Socket socket, long serverPid) {
+    FileHandler(Socket socket, long pid) {
         this.socket = socket;
-        this.serverPid = serverPid;
+        this.pid = pid;
     }
 
     public void run() {
-        try (
-            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            PrintWriter out = new PrintWriter(socket.getOutputStream(), true)
-        ) {
+        try (Socket client = socket) {
+            BufferedReader in = new BufferedReader(
+                new InputStreamReader(client.getInputStream())
+            );
+            PrintWriter out = new PrintWriter(client.getOutputStream(), true);
+
             String fileName = in.readLine();
-            System.out.println("Requested file: " + fileName + " from " + socket.getInetAddress());
-            out.println("PID:" + serverPid);
-            File file = new File(fileName);
-            if (file.exists() && !file.isDirectory()) {
-                out.println("FOUND");
-                BufferedReader fileReader = new BufferedReader(new FileReader(file));
-                String line;
-                while ((line = fileReader.readLine()) != null) {
-                    out.println(line);
+            if (fileName == null) return;
+
+            System.out.println("Requested file: " + fileName);
+            out.println("PID:" + pid);
+
+            File file = new File(fileName).getCanonicalFile();
+            File folder = new File(".").getCanonicalFile();
+
+            if (file.isFile() && folder.equals(file.getParentFile())) {
+                try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+                    out.println("FOUND");
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        out.println(line);
+                    }
                 }
-                fileReader.close();
             } else {
                 out.println("NOTFOUND");
                 out.println("Requested file \"" + fileName + "\" does not exist on the server.");
             }
-            out.println("<<END>>");
         } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                socket.close();
-            } catch (IOException e) {
-            }
+            System.out.println(e);
         }
     }
 }
