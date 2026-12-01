@@ -1,57 +1,43 @@
 import java.io.*;
 import java.net.*;
+import java.util.Scanner;
 
 public class FileServer {
     public static void main(String[] args) throws Exception {
         ServerSocket server = new ServerSocket(6000);
-        long pid = ProcessHandle.current().pid();
-        System.out.println("Concurrent File Server Started on port 6000 (PID: " + pid + ")");
+        System.out.println("File Server Started...");
 
         while (true) {
             Socket socket = server.accept();
-            new FileHandler(socket, pid).start();
+            new Thread(() -> sendFile(socket)).start();
         }
     }
-}
 
-class FileHandler extends Thread {
-    Socket socket;
-    long pid;
+    static void sendFile(Socket socket) {
+        try (socket) {
+            Scanner in = new Scanner(socket.getInputStream());
+            PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
 
-    FileHandler(Socket socket, long pid) {
-        this.socket = socket;
-        this.pid = pid;
-    }
-
-    public void run() {
-        try (Socket client = socket) {
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(client.getInputStream())
-            );
-            PrintWriter out = new PrintWriter(client.getOutputStream(), true);
-
-            String fileName = in.readLine();
-            if (fileName == null) return;
-
+            String fileName = in.nextLine();
             System.out.println("Requested file: " + fileName);
-            out.println("PID:" + pid);
+            out.println("PID:" + ProcessHandle.current().pid());
 
             File file = new File(fileName).getCanonicalFile();
             File folder = new File(".").getCanonicalFile();
 
             if (file.isFile() && folder.equals(file.getParentFile())) {
-                try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-                    out.println("FOUND");
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        out.println(line);
-                    }
+                Scanner reader = new Scanner(file);
+                out.println("FOUND");
+
+                while (reader.hasNextLine()) {
+                    out.println(reader.nextLine());
                 }
+                reader.close();
             } else {
                 out.println("NOTFOUND");
-                out.println("Requested file \"" + fileName + "\" does not exist on the server.");
+                out.println("File not found: " + fileName);
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             System.out.println(e);
         }
     }
