@@ -80,7 +80,7 @@ java Client
 - Experiment 1 expands whole-word abbreviations, including `rn` (right now).
 - Experiment 2 uses an independent packet buffer per request.
 - Experiment 3 uses a thread-safe client list and supports `exit`.
-- Experiment 4 keeps PID and FOUND/NOTFOUND responses; the paired client reads until the server closes the connection instead of using a sentinel. Only files directly inside the server working folder are served; `notes.txt` is included.
+- Experiment 4 keeps PID and FOUND/NOTFOUND responses; uses FileHandler extends Thread with socket and PID constructor, and the paired client reads until the fixed `<<END>>` sentinel, as required by the lab manual. The sentinel must not appear as a standalone line in the file. Only files directly inside the server working folder are served; `notes.txt` is included.
 - Experiment 5 generates all four matrix structures using a single nested loop and checks two Boolean flags.
 - These are trusted local-network lab examples, not production internet-facing services. Do not expose the file server or Java object deserialization to untrusted clients.
 

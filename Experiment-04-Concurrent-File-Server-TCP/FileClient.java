@@ -18,15 +18,18 @@ public class FileClient {
         System.out.print("Enter file name: ");
         out.println(sc.nextLine());
 
-        if (in.hasNextLine()) {
-            System.out.println(in.nextLine());
-        }
-        if (in.hasNextLine() && in.nextLine().equals("FOUND")) {
+        String pid = in.nextLine();
+        String status = in.nextLine();
+        System.out.println(pid);
+
+        if (status.equals("FOUND")) {
             System.out.println("File Contents:");
         }
 
         while (in.hasNextLine()) {
-            System.out.println(in.nextLine());
+            String line = in.nextLine();
+            if (line.equals("<<END>>")) break;
+            System.out.println(line);
         }
 
         socket.close();
