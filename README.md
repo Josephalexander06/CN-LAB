@@ -79,7 +79,7 @@ java Client
 
 - Experiment 1 expands whole-word abbreviations, including `rn` (right now).
 - Experiment 2 uses an independent packet buffer per request.
-- Experiment 3 uses a thread-safe client list and supports `exit`.
+- Experiment 3 follows the manual with `Vector<ClientHandler>`, a handler constructor, `clients.add(handler)` and `handler.start()`. The broadcast loop is synchronized to prevent concurrent modification. The client supports `exit`. The latest server revision has not been retested.
 - Experiment 4 keeps PID and FOUND/NOTFOUND responses; uses FileHandler extends Thread with socket and PID constructor, and the paired client reads until the fixed `<<END>>` sentinel, as required by the lab manual. The sentinel must not appear as a standalone line in the file. Uses a simple `File.isFile()` check, as an exam-friendly alternative to directory validation; `notes.txt` is included. Only use with trusted clients, since requests can access other readable paths. This latest simplification has not been retested.
 - Experiment 5 generates all four matrix structures using a single nested loop and checks two Boolean flags.
 - These are trusted local-network lab examples, not production internet-facing services. Do not expose the file server or Java object deserialization to untrusted clients.

@@ -1,6 +1,6 @@
-# Verified output
+# Previously verified output
 
-Executed locally with OpenJDK 21. Run the commands in this folder. Dynamic values such as timestamps, ports, PIDs and random matrices will differ.
+Captured from the previous implementation with OpenJDK 21. The updated Vector implementation has not been retested; the expected interaction remains the same. Run the commands in this folder. Dynamic values such as timestamps, ports, PIDs and random matrices will differ.
 
 ```bash
 javac ChatServer.java ChatClient.java
