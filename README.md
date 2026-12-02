@@ -77,11 +77,7 @@ java Client
 
 ## Notes
 
-- Experiment 1 restores the original individual `sentence.replace()` statements from the lab manual (no `rn` expansion or whole-word matching).
-- Experiment 2 uses an independent packet buffer per request.
-- Experiment 3 follows the manual with `Vector<ClientHandler>`, a handler constructor, `clients.add(handler)` and `handler.start()`. The broadcast loop is synchronized to prevent concurrent modification. The client supports `exit`. The latest server revision has not been retested.
-- Experiment 4 keeps PID and FOUND/NOTFOUND responses; uses FileHandler extends Thread with socket and PID constructor, and the paired client reads until the fixed `<<END>>` sentinel, as required by the lab manual. The sentinel must not appear as a standalone line in the file. Uses a simple `File.isFile()` check, as an exam-friendly alternative to directory validation; `notes.txt` is included. Only use with trusted clients, since requests can access other readable paths. This latest simplification has not been retested.
-- Experiment 5 restores the original switch-based matrix generation and three Boolean flags (`upper`, `lower`, `diagonal`), following the lab manual.
-- These are trusted local-network lab examples, not production internet-facing services. Do not expose the file server or Java object deserialization to untrusted clients.
-
-Earlier versions of all ten Java files compiled and all five client/server pairs passed local runtime checks. The restored Experiment 1 and 5 versions have not been retested. See each OUTPUT.md for sample or previously captured terminal output. Dynamic output values differ on subsequent runs.
+- Experiments 1, 3, 4 and 5 use the exact original Java source from commit `a12db67`.
+- Experiment 2 retains its current simplified implementation unchanged.
+- The restored programs have not been retested. Output notes may refer to earlier implementations.
+- Use these educational programs only in trusted lab environments.

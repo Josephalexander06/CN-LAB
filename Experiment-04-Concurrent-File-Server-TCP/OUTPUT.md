@@ -1,3 +1,7 @@
+# Output reference
+
+The original Java source was restored from commit `a12db67`. The restored version has not been retested. Earlier output notes below refer to previous implementations and may differ from the original program.
+
 # Previous verified output (before file-check simplification)
 
 The previous version was compiled and tested with OpenJDK 21.0.12.1 on localhost. Four clients were launched concurrently.

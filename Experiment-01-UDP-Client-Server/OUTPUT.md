@@ -1,3 +1,7 @@
+# Output reference
+
+The original Java source was restored from commit `a12db67`. The restored version has not been retested. Earlier output notes below refer to previous implementations and may differ from the original program.
+
 # Sample output (original version restored)
 
 The original source was restored from commit a12db67. The following is an expected example, not a fresh execution result.

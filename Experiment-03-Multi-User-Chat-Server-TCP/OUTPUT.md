@@ -1,3 +1,7 @@
+# Output reference
+
+The original Java source was restored from commit `a12db67`. The restored version has not been retested. Earlier output notes below refer to previous implementations and may differ from the original program.
+
 # Previously verified output
 
 Captured from the previous implementation with OpenJDK 21. The updated Vector implementation has not been retested; the expected interaction remains the same. Run the commands in this folder. Dynamic values such as timestamps, ports, PIDs and random matrices will differ.

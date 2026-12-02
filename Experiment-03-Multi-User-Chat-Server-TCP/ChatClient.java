@@ -5,35 +5,27 @@ import java.util.Scanner;
 public class ChatClient {
     public static void main(String[] args) throws Exception {
         Socket socket = new Socket("localhost", 5000);
-        Scanner sc = new Scanner(System.in);
-
-        BufferedReader in = new BufferedReader(
-            new InputStreamReader(socket.getInputStream())
-        );
+        BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter your name: ");
-        out.println(sc.nextLine());
+        String name = sc.nextLine();
+        out.println(name);
 
-        Thread receiver = new Thread(() -> {
+        Thread receive = new Thread(() -> {
             try {
-                String message;
-                while ((message = in.readLine()) != null) {
-                    System.out.println(message);
+                String msg;
+                while ((msg = in.readLine()) != null) {
+                    System.out.println(msg);
                 }
-            } catch (IOException e) {
-                if (!socket.isClosed()) System.out.println(e);
+            } catch (Exception e) {
             }
         });
-        receiver.start();
+        receive.start();
 
-        while (sc.hasNextLine()) {
+        while (true) {
             String message = sc.nextLine();
-            if (message.equals("exit")) break;
             out.println(message);
         }
-
-        socket.close();
-        sc.close();
     }
 }

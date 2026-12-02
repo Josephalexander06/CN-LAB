@@ -6,13 +6,11 @@ public class ChatServer {
     static Vector<ClientHandler> clients = new Vector<>();
 
     public static void main(String[] args) throws Exception {
-        ServerSocket server = new ServerSocket(5000);
+        ServerSocket serverSocket = new ServerSocket(5000);
         System.out.println("Chat Server Started...");
-
         while (true) {
-            Socket socket = server.accept();
+            Socket socket = serverSocket.accept();
             System.out.println("New client connected");
-
             ClientHandler handler = new ClientHandler(socket);
             clients.add(handler);
             handler.start();
@@ -35,37 +33,26 @@ class ClientHandler extends Thread {
     public void run() {
         try {
             name = in.readLine();
-            if (name == null) return;
-
             broadcast(name + " joined the chat");
-
             String message;
             while ((message = in.readLine()) != null) {
                 broadcast(name + ": " + message);
             }
-        } catch (IOException e) {
-            System.out.println(e);
+        } catch (Exception e) {
         } finally {
-            ChatServer.clients.remove(this);
-
-            if (name != null) {
-                broadcast(name + " left the chat");
-            }
-
             try {
+                ChatServer.clients.remove(this);
+                broadcast(name + " left the chat");
                 socket.close();
-            } catch (IOException e) {
-                System.out.println(e);
+            } catch (Exception e) {
             }
         }
     }
 
     void broadcast(String message) {
-        synchronized (ChatServer.clients) {
-            for (ClientHandler client : ChatServer.clients) {
-                if (client != this) {
-                    client.out.println(message);
-                }
+        for (ClientHandler client : ChatServer.clients) {
+            if (client != this) {
+                client.out.println(message);
             }
         }
     }
