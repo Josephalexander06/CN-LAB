@@ -34,10 +34,9 @@ class FileHandler extends Thread {
             System.out.println("Requested file: " + fileName);
             out.println("PID:" + pid);
 
-            File file = new File(fileName).getCanonicalFile();
-            File folder = new File(".").getCanonicalFile();
+            File file = new File(fileName);
 
-            if (file.isFile() && folder.equals(file.getParentFile())) {
+            if (file.isFile()) {
                 Scanner reader = new Scanner(file);
                 out.println("FOUND");
 

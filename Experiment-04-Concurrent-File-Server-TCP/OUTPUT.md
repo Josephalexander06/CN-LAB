@@ -1,6 +1,6 @@
-# Verified output
+# Previous verified output (before file-check simplification)
 
-Compiled and tested with OpenJDK 21.0.12.1 on localhost. Four clients were launched concurrently.
+The previous version was compiled and tested with OpenJDK 21.0.12.1 on localhost. Four clients were launched concurrently.
 
 ## Compile and run
 
@@ -20,7 +20,6 @@ Enter IP 127.0.0.1, port 6000 and a filename (notes.txt or missing.txt).
 Server Started. PID: 741
 Requested file: notes.txt
 Requested file: missing.txt
-Requested file: ../outside.txt
 Requested file: notes.txt
 ```
 
@@ -40,18 +39,11 @@ Enter server IP: Enter port: Enter file name: PID:741
 File not found: missing.txt
 ```
 
-## Outside-folder request
-
-```text
-Enter server IP: Enter port: Enter file name: PID:741
-File not found: ../outside.txt
-```
-
-Inputs were piped during testing, so prompts appear together. PID and request order vary. The outside-folder request was refused; the test did not establish whether that outside file existed.
+Inputs were piped during previous testing. PID and request order vary. The simplified file check has not been retested.
 
 ## Manual alignment
 
-FileHandler extends Thread, constructor receives socket and PID, handler.start() launches each thread. Responses contain PID, FOUND/NOTFOUND, text lines, and the fixed <<END>> marker. Scanner is used instead of BufferedReader for simpler reading. Files must be directly inside the server working folder. As in the manual, a standalone <<END>> line is reserved and must not appear in file contents.
+FileHandler extends Thread, constructor receives socket and PID, handler.start() launches each thread. Responses contain PID, FOUND/NOTFOUND, text lines, and the fixed <<END>> marker. Scanner is used instead of BufferedReader for simpler reading. Use only trusted local lab clients: the simplified file check does not restrict requested paths to the server working folder. As in the manual, a standalone <<END>> line is reserved and must not appear in file contents.
 
 Server: accept → handler.start() → read filename → PID → status → text → END → close.
 
