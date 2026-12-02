@@ -1,6 +1,6 @@
-# Verified output
+# Previously verified output
 
-Executed locally with OpenJDK 21. Run the commands in this folder. Dynamic values such as timestamps, ports, PIDs and random matrices will differ.
+Captured from the simplified version with OpenJDK 21. The original code has been restored and these examples illustrate the same matrix types; the restored version has not been rerun. Run the commands in this folder. Dynamic values such as timestamps, ports, PIDs and random matrices will differ.
 
 ```bash
 javac Server.java Client.java

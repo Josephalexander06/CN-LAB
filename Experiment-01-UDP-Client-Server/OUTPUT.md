@@ -1,6 +1,6 @@
-# Verified output
+# Sample output (original version restored)
 
-Executed locally with OpenJDK 21. Run the commands in this folder. Dynamic values such as timestamps, ports, PIDs and random matrices will differ.
+The original source was restored from commit a12db67. The following is an expected example, not a fresh execution result.
 
 ```bash
 javac UDPServer.java UDPClient.java
@@ -10,22 +10,21 @@ java UDPServer
 java UDPClient
 ```
 
-### Server
+Server:
 
 ```text
 Server Started...
-Received: tbh idk what to do rn
+Received: tbh idk what to do atm
 Translation Sent.
 ```
 
-### Client (input: tbh idk what to do rn)
+Client:
 
 ```text
-Enter a sentence: Translated Sentence: to be honest I don't know what to do right now
+Enter a sentence: tbh idk what to do atm
+
+Translated Sentence:
+to be honest I don't know what to do at the moment
 ```
 
-### Second run (input: big atm lol)
-
-```text
-Enter a sentence: Translated Sentence: big at the moment laughing out loud
-```
+The original code uses individual String.replace calls. It does not expand rn and may replace abbreviations inside other words. Restart the server for each request.

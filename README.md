@@ -4,7 +4,7 @@ Exam-friendly Java programs with readable variable names, consistent spacing, an
 
 ## Experiments
 
-| Experiment | Protocol | Port | Source and verified output |
+| Experiment | Protocol | Port | Source and output |
 |---|---|---:|---|
 | 1. UDP abbreviation translation | UDP | 9876 | [Code](Experiment-01-UDP-Client-Server/) · [Output](Experiment-01-UDP-Client-Server/OUTPUT.md) |
 | 2. Concurrent UDP time server | UDP | 9876 | [Code](Experiment-02-Concurrent-UDP-Time-Server/) · [Output](Experiment-02-Concurrent-UDP-Time-Server/OUTPUT.md) |
@@ -77,11 +77,11 @@ java Client
 
 ## Notes
 
-- Experiment 1 expands whole-word abbreviations, including `rn` (right now).
+- Experiment 1 restores the original individual `sentence.replace()` statements from the lab manual (no `rn` expansion or whole-word matching).
 - Experiment 2 uses an independent packet buffer per request.
 - Experiment 3 follows the manual with `Vector<ClientHandler>`, a handler constructor, `clients.add(handler)` and `handler.start()`. The broadcast loop is synchronized to prevent concurrent modification. The client supports `exit`. The latest server revision has not been retested.
 - Experiment 4 keeps PID and FOUND/NOTFOUND responses; uses FileHandler extends Thread with socket and PID constructor, and the paired client reads until the fixed `<<END>>` sentinel, as required by the lab manual. The sentinel must not appear as a standalone line in the file. Uses a simple `File.isFile()` check, as an exam-friendly alternative to directory validation; `notes.txt` is included. Only use with trusted clients, since requests can access other readable paths. This latest simplification has not been retested.
-- Experiment 5 generates all four matrix structures using a single nested loop and checks two Boolean flags.
+- Experiment 5 restores the original switch-based matrix generation and three Boolean flags (`upper`, `lower`, `diagonal`), following the lab manual.
 - These are trusted local-network lab examples, not production internet-facing services. Do not expose the file server or Java object deserialization to untrusted clients.
 
-All ten Java files compiled and all five client/server pairs passed local runtime checks. See each OUTPUT.md for captured terminal output. Dynamic output values differ on subsequent runs.
+Earlier versions of all ten Java files compiled and all five client/server pairs passed local runtime checks. The restored Experiment 1 and 5 versions have not been retested. See each OUTPUT.md for sample or previously captured terminal output. Dynamic output values differ on subsequent runs.
